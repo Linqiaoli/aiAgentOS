@@ -1,0 +1,2 @@
+# aiAgentOS
+结合Trae+aiAgentOS完成后端管理功能从用户管理到数据仓库的功能模块
