@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agent OS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- 侧边栏 -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h1 class="logo">AI Agent OS</h1>
+        <button class="btn-new-chat" id="btnNewChat">+ 新对话</button>
+      </div>
+      <div class="conversation-list" id="conversationList">
+        <!-- 动态渲染会话列表 -->
+      </div>
+      <div class="sidebar-footer">
+        <div class="agent-selector">
+          <label>Agent:</label>
+          <select id="agentSelect">
+            <!-- 动态渲染 Agent 列表 -->
+          </select>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 主聊天区域 -->
+    <main class="chat-main">
+      <!-- 移动端菜单按钮 -->
+      <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+
+      <!-- 聊天头部 -->
+      <div class="chat-header" id="chatHeader">
+        <h2 id="chatTitle">选择或创建一个对话</h2>
+        <button class="btn-icon" id="btnDeleteChat" title="删除对话">🗑</button>
+      </div>
+
+      <!-- 消息区域 -->
+      <div class="chat-messages" id="chatMessages">
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-icon">🤖</div>
+          <h2>AI Agent OS</h2>
+          <p>智能对话助手框架</p>
+          <div class="welcome-actions">
+            <button class="welcome-btn" data-prompt="你好，介绍一下你自己">👋 了解我</button>
+            <button class="welcome-btn" data-prompt="今天几号，星期几？">📅 今天日期</button>
+            <button class="welcome-btn" data-prompt="帮我计算 123 * 456">🔢 数学计算</button>
+            <button class="welcome-btn" data-prompt="用 Markdown 写一个简单的 Python Hello World">💻 写代码</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 输入区域 -->
+      <div class="chat-input-area">
+        <div class="input-wrapper">
+          <textarea id="messageInput" placeholder="输入消息... (Enter 发送, Shift+Enter 换行)" rows="1"></textarea>
+          <button class="btn-send" id="btnSend" title="发送">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          </button>
+        </div>
+        <div class="input-footer">
+          <span class="model-info" id="modelInfo">模型: 本地模拟</span>
+          <span class="char-count" id="charCount">0</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

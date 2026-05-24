@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理后台 - AI Agent OS</title>
+  <link rel="stylesheet" href="admin/css/admin.css">
+</head>
+<body>
+  <!-- 登录页面 -->
+  <div id="loginPage" class="login-page">
+    <div class="login-card">
+      <h1>AI Agent OS</h1>
+      <p>管理后台登录</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label>用户名</label>
+          <input type="text" id="loginUsername" placeholder="请输入用户名" required>
+        </div>
+        <div class="form-group">
+          <label>密码</label>
+          <input type="password" id="loginPassword" placeholder="请输入密码" required>
+        </div>
+        <button type="submit" class="btn-primary">登录</button>
+        <p class="login-hint">默认管理员: admin / admin123</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- 管理后台主界面 -->
+  <div id="adminApp" class="admin-app" style="display:none">
+    <!-- 顶部导航 -->
+    <header class="admin-header">
+      <div class="header-left">
+        <h1>AI Agent OS</h1>
+        <span class="header-tag">管理后台</span>
+      </div>
+      <div class="header-right">
+        <span id="adminUsername">admin</span>
+        <button class="btn-text" id="btnLogout">退出登录</button>
+      </div>
+    </header>
+
+    <div class="admin-body">
+      <!-- 左侧菜单 -->
+      <aside class="admin-sidebar">
+        <nav class="admin-nav">
+          <a href="#" class="nav-item active" data-page="monitor">
+            <span class="nav-icon">📊</span>
+            <span>系统监控</span>
+          </a>
+          <a href="#" class="nav-item" data-page="users">
+            <span class="nav-icon">👥</span>
+            <span>用户管理</span>
+          </a>
+          <a href="#" class="nav-item" data-page="agents">
+            <span class="nav-icon">🤖</span>
+            <span>Agent 管理</span>
+          </a>
+          <a href="#" class="nav-item" data-page="data">
+            <span class="nav-icon">💾</span>
+            <span>数据仓库</span>
+          </a>
+        </nav>
+        <div class="sidebar-footer">
+          <a href="/" class="nav-item">
+            <span class="nav-icon">💬</span>
+            <span>返回聊天</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- 右侧内容区 -->
+      <main class="admin-content">
+        <!-- 系统监控页 -->
+        <div id="page-monitor" class="admin-page active">
+          <h2>系统监控</h2>
+          <div class="stats-grid" id="monitorStats">
+            <!-- 动态渲染 -->
+          </div>
+          <div class="charts-row">
+            <div class="chart-card">
+              <h3>API 调用趋势（近 7 天）</h3>
+              <div id="apiChart" class="chart-area"></div>
+            </div>
+            <div class="chart-card">
+              <h3>实时状态</h3>
+              <div id="realtimeStats" class="realtime-stats"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 用户管理页 -->
+        <div id="page-users" class="admin-page">
+          <div class="page-header">
+            <h2>用户管理</h2>
+            <div class="page-actions">
+              <input type="text" id="userSearch" placeholder="搜索用户..." class="search-input">
+              <button class="btn-primary" id="btnAddUser">+ 新增用户</button>
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>用户名</th>
+                  <th>角色</th>
+                  <th>邮箱</th>
+                  <th>状态</th>
+                  <th>注册时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <!-- 动态渲染 -->
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination" id="usersPagination"></div>
+        </div>
+
+        <!-- Agent 管理页 -->
+        <div id="page-agents" class="admin-page">
+          <div class="page-header">
+            <h2>Agent 管理</h2>
+            <button class="btn-primary" id="btnAddAgent">+ 新增 Agent</button>
+          </div>
+          <div class="agents-grid" id="agentsGrid">
+            <!-- 动态渲染 -->
+          </div>
+        </div>
+
+        <!-- 数据仓库页 -->
+        <div id="page-data" class="admin-page">
+          <div class="page-header">
+            <h2>数据仓库</h2>
+            <div class="page-actions">
+              <select id="dataType" class="select-input">
+                <option value="conversations">会话记录</option>
+                <option value="messages">消息记录</option>
+                <option value="tool-logs">工具日志</option>
+              </select>
+              <button class="btn-secondary" id="btnExport">导出 CSV</button>
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="data-table" id="dataTable">
+              <thead id="dataTableHead">
+                <!-- 动态渲染 -->
+              </thead>
+              <tbody id="dataTableBody">
+                <!-- 动态渲染 -->
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination" id="dataPagination"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 弹窗 -->
+  <div id="modal" class="modal" style="display:none">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">标题</h3>
+        <button class="modal-close" id="modalClose">×</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- 动态内容 -->
+      </div>
+    </div>
+  </div>
+
+  <script src="admin/js/admin.js"></script>
+</body>
+</html>
